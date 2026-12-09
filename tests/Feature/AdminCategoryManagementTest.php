@@ -54,8 +54,13 @@ it('allows admin to store a new category and records audit log', function () {
         'nama_kategori' => 'Kecerdasan Buatan & AI',
     ]);
 
+    $message = "Direktori kategori 'Kecerdasan Buatan & AI' berhasil ditambahkan.";
     $response->assertRedirect(route('admin.categories.index'))
-        ->assertSessionHas('success');
+        ->assertSessionHas('admin_success', $message);
+
+    $page = $this->get(route('admin.categories.index'));
+    $page->assertOk()->assertSeeInOrder([$message, 'DIREKTORI KATEGORI']);
+    expect(substr_count($page->getContent(), e($message)))->toBe(1);
 
     $category = Category::where('nama_kategori', 'Kecerdasan Buatan & AI')->first();
     expect($category)->not->toBeNull();

@@ -64,7 +64,7 @@ class CategoryController extends Controller
         $knowledgeService->invalidateStatsCache();
 
         return redirect()->route('admin.categories.index')
-            ->with('success', "Direktori kategori '{$category->nama_kategori}' berhasil ditambahkan.");
+            ->with('admin_success', "Direktori kategori '{$category->nama_kategori}' berhasil ditambahkan.");
     }
 
     /**

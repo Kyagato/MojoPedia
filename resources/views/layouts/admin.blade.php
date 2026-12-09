@@ -323,7 +323,8 @@
                 </nav>
                 @endif
 
-                @if(session('success'))
+                @php($successMessage = session('admin_success', session('success')))
+                @if($successMessage)
                 @php($successPopup = request()->routeIs('admin.users.index'))
                 <div role="status"
                      @if($successPopup)
@@ -343,7 +344,7 @@
                      x-transition:leave-end="opacity-0"
                      class="{{ $successPopup ? 'fixed inset-x-4 top-4 z-[60] mx-auto w-fit max-w-[calc(100%-2rem)] shadow-lg dark:bg-green-950' : 'mb-6 dark:bg-green-900/30' }} bg-green-50 border border-green-200 dark:border-green-700 text-green-700 dark:text-green-300 px-4 py-3 rounded-lg flex items-center gap-2">
                     <svg class="w-5 h-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
-                    {{ session('success') }}
+                    {{ $successMessage }}
                 </div>
                 @endif
 
